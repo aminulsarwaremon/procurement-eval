@@ -1,0 +1,24 @@
+{
+  "name": "BRAC Bank Procurement Evaluation",
+  "short_name": "ProcureEval",
+  "description": "Vendor Evaluation & Scoring System — BRAC Bank Procurement",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1A1A2E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

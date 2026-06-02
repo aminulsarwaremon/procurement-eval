@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1A1A2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ProcureEval" />
+  <meta name="description" content="BRAC Bank Vendor Evaluation System" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>BRAC Bank · Procurement Evaluation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { height: 100%; }
+    body {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+      background: #F7F5F0;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+    #loading {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100vh; background: #1A1A2E; color: #C8A95B;
+      font-size: 18px; letter-spacing: 0.1em;
+    }
+    #loading div { margin-top: 12px; font-size: 12px; color: #7A8A9A; letter-spacing: 0.15em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    BRAC Bank · Procurement
+    <div>Loading evaluation system...</div>
+  </div>
+  <div id="root" style="display:none"></div>
+
+  <!-- React + ReactDOM from CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Babel standalone for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <!-- App bundle loaded as JSX via Babel -->
+  <script type="text/babel" src="app.js" data-presets="react"></script>
+
+  <script>
+    // Hide loader once app mounts
+    const observer = new MutationObserver(() => {
+      const root = document.getElementById('root');
+      if (root && root.children.length > 0) {
+        document.getElementById('loading').style.display = 'none';
+        root.style.display = 'block';
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+    // Fallback
+    setTimeout(() => {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('root').style.display = 'block';
+    }, 4000);
+  </script>
+</body>
+</html>
